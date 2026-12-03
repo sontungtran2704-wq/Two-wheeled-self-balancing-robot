@@ -14,12 +14,17 @@ thực tế và chiều phản hồi trước khi chạy. Tham số cơ khí cò
 
 Xem [chức năng vận hành và giới hạn hiện tại](CHUC_NANG_VAN_HANH.md).
 
+## MATLAB/Simulink chính
+
+Dùng [bộ mô hình mới theo form](01_MATLAB_Simulink/Huong_dan_su_dung_v1.md): chạy `01_MATLAB_Simulink/run_all_v1.m`. Hai thư mục `01_LQR`, `02_PID` và các hàm MATLAB cũ trong `shared` được giữ lại **chỉ để tham khảo**.
+
 ## Cấu trúc và chạy lại
 
 - `00_Nguon`: bản trích nguồn tham khảo và SHA256; không sửa nguồn gốc.
 - `shared/robot.json`: thông số SI duy nhất; `design.json` và header firmware do script sinh.
-- `01_LQR_CanBang`: MATLAB/Simulink cân bằng.
-- `02_PID_ChuyenDong`: MATLAB/Simulink tích hợp chuyển động.
+- `01_MATLAB_Simulink`: MATLAB/Simulink chính theo form.
+- `01_LQR`: MATLAB LQR cũ — tham khảo.
+- `02_PID`: MATLAB PID cũ — tham khảo.
 - `03_Firmware_ESP32S3`: lõi C++ độc lập và Arduino HAL.
 - `4_Web`: nền server/dashboard USB Serial và TCP kế thừa nguồn tích hợp.
 - `05_BaoCao`: khảo sát nguồn, phương trình, quyết định thiết kế và bằng chứng.
@@ -33,11 +38,10 @@ python -X utf8 -m unittest discover -s tests
 python -X utf8 tools/simulate.py
 python -X utf8 tools/sweep.py
 ./tools/build_host.ps1
-matlab -batch "run('01_LQR_CanBang/run_all.m')"
-matlab -batch "run('02_PID_ChuyenDong/run_all.m')"
+matlab -batch "run('01_MATLAB_Simulink/run_all_v1.m')"
 ```
 
-MATLAB R2024b với Control System Toolbox và Simulink đã kiểm tra giấy phép.
+MATLAB R2024a với Control System Toolbox và Simulink đã kiểm tra giấy phép.
 Lệnh build host dùng Zig tại đường dẫn mặc định trong script, có thể truyền
 `-Compiler` để đổi. Hướng dẫn từng phần nằm trong thư mục tương ứng.
 

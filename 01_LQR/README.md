@@ -1,3 +1,5 @@
+> **MATLAB CŨ — CHỈ ĐỂ THAM KHẢO.** Bộ mô phỏng chính hiện tại: [01_MATLAB_Simulink](../01_MATLAB_Simulink/Huong_dan_su_dung_v1.md). Mã và mô hình cũ được giữ nguyên để đối chiếu.
+
 # LQR cân bằng pitch
 
 Từ thư mục gốc dự án, chạy:
